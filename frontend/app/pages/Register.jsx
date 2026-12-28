@@ -47,6 +47,7 @@ export default function Register() {
       }
 
       localStorage.setItem("token", data.token);
+      window.dispatchEvent(new Event("authChanged"));
 
       alert("Registration successful!");
 
