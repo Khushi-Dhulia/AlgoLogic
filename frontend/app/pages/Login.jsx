@@ -40,6 +40,7 @@ export default function Login() {
 
       // Store JWT
       localStorage.setItem("token", data.token);
+      window.dispatchEvent(new Event("authChanged"));
 
       // Redirect after successful login
       router.replace("/");

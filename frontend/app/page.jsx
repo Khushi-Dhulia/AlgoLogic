@@ -13,10 +13,10 @@ import PracticePage from "./components/MockTestPage"
 export default function Home() {
   return (
   <div>
-    {/* <Navbar/> */}
-      <Login /> 
-      <Register/>
-      {/* <HomePage/>  */}
+    <Navbar/>
+      {/* <Login />  */}
+      {/* <Register/> */}
+      <HomePage/> 
       {/* <VisualDSALGO/> */}
       {/* <AlgoHeader/><Array/><Complexity_Section/><Implementation/><DeepDiveSection/><TopicTest topicName="Array"/><SubmitAnswer/><Previous_Topic/><FAQ/> */}
       {/* <DashboardPage/> */}
