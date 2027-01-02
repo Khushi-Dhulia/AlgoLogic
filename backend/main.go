@@ -2,9 +2,11 @@ package main
 
 import (
 	"log"
+	"os"
 
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
+	"github.com/joho/godotenv"
 
 	"dsa-practice/config"
 	"dsa-practice/database"
@@ -15,7 +17,15 @@ import (
 )
 
 func main() {
+	err := godotenv.Load()
+	if err != nil {
+		log.Println("No .env file found; using system environment variables")
+	}
+	if os.Getenv("RESEND_API_KEY") == "" {
+		log.Fatal("RESEND_API_KEY is not configured")
+	}
 
+	log.Println("Environment configuration loaded successfully")
 	cfg := config.Load()
 
 	db, err := database.Connect(cfg.DatabaseURL)
